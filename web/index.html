@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08192e">
+  <title>Impresoras en Red · Simulador</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/><path d="M17 12h1"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C9 2 3 3 3 3v17s6-1 9 2c3-3 9-2 9-2V3s-6-1-9 2Zm0 0v17"/></symbol>
+    <symbol id="icon-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></symbol>
+  </defs></svg>
+  <aside class="rail" aria-label="Navegación principal">
+    <a class="rail-brand" href="#simulador" aria-label="Impresoras en Red"><svg><use href="#icon-printer"/></svg></a>
+    <nav>
+      <button class="nav-button active" data-view="simulador" aria-label="Simulador" aria-current="page" title="Simulador"><svg><use href="#icon-home"/></svg><span>Simular</span></button>
+      <button class="nav-button" data-view="comparacion" aria-label="Comparación" title="Comparación"><svg><use href="#icon-flask"/></svg><span>Comparar</span></button>
+      <button class="nav-button" data-view="guia" aria-label="Guía de uso" title="Guía"><svg><use href="#icon-book"/></svg><span>Guía</span></button>
+    </nav>
+    <div class="rail-bottom">UEES</div>
+  </aside>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-icon"><svg aria-hidden="true"><use href="#icon-printer"/></svg></div>
+      <div><h1>Impresoras en Red</h1><p>Una prueba sencilla para entender las reservas simultáneas.</p></div>
+      <span class="runtime"><i></i> Simulación en Python</span>
+    </header>
+    <main>
+      <div id="feedback" class="feedback" role="alert" hidden></div>
+      <section id="view-simulador" class="view">
+        <div class="workspace">
+          <form id="configuration" class="panel configuration">
+            <h2><span class="step">01</span> Prepara tu prueba</h2>
+            <div class="number-grid">
+              <div><label for="clientes">Personas</label><div class="stepper"><button type="button" data-target="clientes" data-step="-1" aria-label="Quitar una persona">−</button><input id="clientes" type="number" min="2" max="20" step="1" value="2" required><button type="button" data-target="clientes" data-step="1" aria-label="Añadir una persona">+</button></div><small>De 2 a 20 personas</small></div>
+              <div><label for="impresoras">Impresoras</label><div class="stepper"><button type="button" data-target="impresoras" data-step="-1" aria-label="Quitar una impresora">−</button><input id="impresoras" type="number" min="1" max="10" step="1" value="1" required><button type="button" data-target="impresoras" data-step="1" aria-label="Añadir una impresora">+</button></div><small>De 1 a 10 impresoras</small></div>
+            </div>
+            <fieldset><legend>Información del recurso</legend>
+              <label class="choice"><input type="radio" name="tipo" value="entero"><span><strong>Solo cantidad</strong><small>Un número de cupos libres · entero</small></span></label>
+              <label class="choice"><input type="radio" name="tipo" value="diccionario" checked><span><strong>Detalle por impresora</strong><small>Identidad y reserva · diccionario</small></span></label>
+            </fieldset>
+            <label class="protection"><input type="checkbox" id="mutex" checked><span class="switch" aria-hidden="true"></span><span><strong>Evitar reservas duplicadas</strong><small>Protección con mutex</small></span></label>
+            <p id="mode-hint" class="mode-hint">Cada persona consulta y reserva sin que otra interrumpa ese paso.</p>
+            <button id="run" type="submit" class="button primary"><span aria-hidden="true">▶</span> Iniciar prueba</button>
+            <button id="compare" type="button" class="button secondary">Comparar las 4 versiones <span aria-hidden="true">↗</span></button>
+            <p class="config-foot">Cada prueba empieza de cero.<br>Las reservas anteriores no se acumulan.</p>
+          </form>
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <div class="result-heading"><div><h2 id="result-title"><span class="step">02</span> Mira el resultado</h2><p id="run-caption">Configura una prueba y descubre qué pasa.</p></div><span id="result-label" class="tag" hidden></span></div>
+            <div id="empty-result" class="empty-result">
+              <div class="printer-art" id="printer-drawing" aria-hidden="true">
+                <svg viewBox="0 0 380 280" role="presentation"><defs><linearGradient id="top" x2="1" y2="1"><stop stop-color="#35496f"/><stop offset="1" stop-color="#101f3c"/></linearGradient><linearGradient id="front" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c7d5e9"/></linearGradient><linearGradient id="side"><stop stop-color="#9aaecb"/><stop offset="1" stop-color="#e0e7f3"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse cx="195" cy="244" rx="125" ry="12" fill="#243f6b" opacity=".15" filter="url(#shadow)"/><path d="m55 102 155-48 115 60-153 51Z" fill="url(#top)"/><path d="m55 102 117 63v94L55 189Z" fill="url(#side)"/><path d="m172 165 153-51v90l-153 55Z" fill="url(#front)"/><path d="m86 99 124-36 79 41-119 39Z" fill="#07182e"/><path d="m112 88 97-28 52 26-96 29Z" fill="#28405f"/><path d="m204 193 97-33v29l-97 33Z" fill="#0b1e3a"/><path d="m213 199 79-26 34 52-82 28Z" fill="#f7fbff"/><path d="m229 209 51-17m-47 26 51-17m-45 26 51-17" stroke="#c9d7ed" stroke-width="3"/><path d="m189 177 35-12" stroke="#165dff" stroke-width="6" stroke-linecap="round"/><ellipse cx="293" cy="119" rx="8" ry="5" fill="#387dff"/><path d="m73 147 22 12m-22-3 22 12m-22-3 22 12" stroke="#435a7b" stroke-width="4" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Una impresora. Varias personas.<br>¿Quién consigue reservar?</h3>
+              <p>Empieza con 2 personas y 1 impresora.<br>Luego desactiva la protección y compara.</p>
+            </div>
+            <div id="result-content" hidden>
+              <div id="status-banner" class="status-banner" role="status"></div>
+              <div class="reservation-overview"><div id="result-art" class="result-art" aria-hidden="true"></div><div class="overview-text"><h3 id="resource-title"></h3><p id="resource-description"></p><div id="people-list"></div></div></div>
+              <div class="section-heading"><h3>Paso a paso</h3><span>Operación: reservar una impresora</span></div>
+              <p class="trace-note">Registro al terminar, ordenado por finalización. «Antes» es la lectura usada para decidir; «después» es una captura tras esa operación.</p>
+              <div class="table-scroll"><table><caption class="sr-only">Operaciones de cada hilo</caption><thead><tr><th>Persona / hilo</th><th>Antes</th><th>Resultado</th><th>Después</th></tr></thead><tbody id="trace-body"></tbody></table></div>
+              <div id="summary" class="summary" aria-live="polite"></div>
+              <details class="final-state"><summary>Ver el estado final del recurso</summary><div id="final-state"></div></details>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="view-comparacion" class="view" hidden>
+        <div class="page-title"><span class="eyebrow">LA MISMA PRUEBA, CUATRO FORMAS</span><h2>Compara y saca tus conclusiones</h2><p>Elige los parámetros en el simulador. Aquí verás qué cambia al activar la protección.</p><button type="button" class="button primary compact" id="compare-page">Ejecutar comparación</button></div>
+        <div class="panel comparison-panel"><p id="comparison-caption">Todavía no has ejecutado una comparación.</p><div class="table-scroll"><table><caption class="sr-only">Comparación de las cuatro versiones</caption><thead><tr><th>Representación</th><th>Protección</th><th>Aceptadas</th><th>Reservas guardadas</th><th>Coherencia</th><th>Detalle</th></tr></thead><tbody id="comparison-body"></tbody></table></div><p class="trace-note">Los cuatro casos usan la misma configuración y un recurso nuevo en cada ejecución. El cliente ganador puede variar.</p></div>
+        <div class="explanation"><h3>¿Qué estamos comparando?</h3><p>El entero cuenta cupos. El diccionario, además, identifica la impresora y la solicitud asignada. Hay una condición de carrera cuando las aceptaciones no coinciden con las reservas que conserva el recurso.</p></div>
+      </section>
+      <section id="view-guia" class="view" hidden>
+        <div class="page-title"><span class="eyebrow">SIN COMPLICACIONES</span><h2>Tu primera prueba, paso a paso</h2><p>Un simulador para ver por qué compartir un recurso necesita coordinación.</p></div>
+        <div class="guide-grid"><article class="panel guide-main"><h3>Empieza en un minuto</h3><ol><li>En <strong>Simulador</strong>, deja 2 personas y 1 impresora.</li><li>Elige <strong>Detalle por impresora</strong> y activa la protección.</li><li>Pulsa <strong>Iniciar prueba</strong>: una persona reserva y la otra encuentra la impresora ocupada.</li><li>Desactiva la protección y repite. Los dos pueden reportar éxito, aunque la impresora solo conserva una reserva.</li><li>Pulsa <strong>Comparar las 4 versiones</strong> para ver la diferencia.</li></ol><button type="button" class="button primary compact" data-view="simulador">Ir al simulador</button></article>
+        <article class="panel guide-main"><h3>Las palabras de la clase</h3><dl><dt>Hilo</dt><dd>Una persona representada por una tarea que intenta reservar mientras otras hacen lo mismo.</dd><dt>Mutex</dt><dd>Permite consultar y registrar una reserva sin que otro hilo interrumpa ese paso.</dd><dt>Condición de carrera</dt><dd>Dos personas deciden según una disponibilidad que puede quedar desactualizada.</dd><dt>Prueba sin protección</dt><dd>Una barrera hace que todos lean antes de escribir para reproducir el fallo. No protege las reservas.</dd></dl></article></div>
+        <p class="guide-note">Esto simula reservas; no imprime, no libera dispositivos ni coloca solicitudes en una cola. El registro se muestra al finalizar, no es una animación en tiempo real. Con entero no se conoce qué dispositivo recibió cada solicitud.</p>
+      </section>
+    </main>
+    <footer>Simulación de reservas. No imprime documentos reales.<span>Christian Guerrero · Carlos Lema</span></footer>
+  </div>
+</body>
+</html>
